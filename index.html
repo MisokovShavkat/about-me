@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Портфолио разработчика</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, sans-serif;
+}
+
+body{
+background:#f4f6f9;
+color:#333;
+}
+
+header{
+background:#111;
+color:white;
+padding:20px 0;
+}
+
+.container{
+width:90%;
+max-width:1100px;
+margin:auto;
+}
+
+nav{
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+}
+
+nav li{
+margin-left:20px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+font-weight:bold;
+}
+
+nav a:hover{
+color:#00bcd4;
+}
+
+.hero{
+text-align:center;
+padding:80px 20px;
+background:linear-gradient(135deg,#00bcd4,#3f51b5);
+color:white;
+}
+
+.hero h1{
+font-size:48px;
+margin-bottom:10px;
+}
+
+
+
+.about{
+padding:60px 20px;
+text-align:center;
+}
+
+
+
+.shop{
+padding:60px 20px;
+}
+
+.products{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:20px;
+}
+
+.product{
+background:white;
+padding:15px;
+border-radius:10px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+text-align:center;
+}
+
+.product img{
+width:100%;
+height:150px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.price{
+color:green;
+font-weight:bold;
+margin:10px 0;
+}
+
+button{
+background:#007bff;
+color:white;
+border:none;
+padding:10px;
+border-radius:5px;
+cursor:pointer;
+}
+
+button:hover{
+background:#0056b3;
+}
+
+
+
+.cart{
+margin-top:40px;
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 3px 10px rgba(0,0,0,0.1);
+}
+
+.cart li{
+margin:8px 0;
+}
+
+
+
+.contact{
+padding:60px 20px;
+text-align:center;
+}
+
+
+
+footer{
+background:#111;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:40px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container">
+
+<nav>
+
+<h2>MyPortfolio</h2>
+
+<ul>
+<li><a href="#">Главная</a></li>
+<li><a href="#about">Обо мне</a></li>
+<li><a href="#shop">Магазин</a></li>
+<li><a href="#contact">Контакты</a></li>
+</ul>
+
+</nav>
+
+</div>
+</header>
+
+<section class="hero">
+<h1>Привет, я веб-разработчик 👨‍💻</h1>
+<p>Создаю сайты с помощью HTML, CSS и JavaScript</p>
+</section>
+
+<section id="about" class="about">
+<div class="container">
+
+<h2>Обо мне</h2>
+
+<p>
+Я начинающий веб-разработчик. Изучаю HTML, CSS и JavaScript.
+Люблю создавать красивые и удобные сайты.
+</p>
+
+</div>
+</section>
+
+<section id="shop" class="shop">
+
+<div class="container">
+
+<center><h2>Мой проект — Интернет магазин</h2></center>
+
+<div class="products">
+
+<div class="product">
+<img src="https://via.placeholder.com/200">
+<h3>Ноутбук</h3>
+<p class="price">500$</p>
+<button onclick="addToCart('Ноутбук',500)">Добавить</button>
+</div>
+
+<div class="product">
+<img src="https://via.placeholder.com/200">
+<h3>Смартфон</h3>
+<p class="price">300$</p>
+<button onclick="addToCart('Смартфон',300)">Добавить</button>
+</div>
+
+<div class="product">
+<img src="https://via.placeholder.com/200">
+<h3>Наушники</h3>
+<p class="price">80$</p>
+<button onclick="addToCart('Наушники',80)">Добавить</button>
+</div>
+
+<div class="product">
+<img src="https://via.placeholder.com/200">
+<h3>Клавиатура</h3>
+<p class="price">40$</p>
+<button onclick="addToCart('Клавиатура',40)">Добавить</button>
+</div>
+
+</div>
+
+<div class="cart">
+
+<h2>🧾 Корзина</h2>
+
+<ul id="cartList"></ul>
+
+<h3 id="total">Итого: 0$</h3>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="contact" class="contact">
+
+<h2>Контакты</h2>
+
+<p>Email: misokovshavkat@mail.com</p>
+<p>Telegram: @m1sokov</p>
+
+</section>
+
+<footer>
+<p>© 2026 Моё портфолио</p>
+</footer>
+
+<script>
+
+let total = 0;
+
+function addToCart(name, price){
+
+let cart = document.getElementById("cartList");
+
+let li = document.createElement("li");
+
+li.innerHTML = `
+${name} - ${price}$ 
+<button onclick="removeItem(this, ${price})">❌</button>
+`;
+
+cart.appendChild(li);
+
+total += price;
+
+updateTotal();
+
+}
+
+function removeItem(button, price){
+
+let li = button.parentElement;
+
+li.remove();
+
+total -= price;
+
+updateTotal();
+
+}
+
+function updateTotal(){
+
+document.getElementById("total").innerText = "Итого: " + total + "$";
+
+}
+
+</script>
+
+</body>
+</html>
